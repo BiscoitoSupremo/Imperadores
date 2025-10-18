@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+}
+
+/* Botão "susurro" */
+#susurro-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#susurro-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Cinematica */
+#container {
+  text-align: center;
+  width: 80%;
+}
+
+#text {
+  font-size: 1.6em;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#credits {
+  position: absolute;
+  right: 10%;
+  top: 30%;
+  text-align: right;
+  font-size: 1.2em;
+}
+
+.credit-line {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  margin: 0.3em 0;
+}
+
+.credit-line.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#question-section {
+  margin-top: 3em;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#question {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid white;
+  color: white;
+  font-size: 1.2em;
+  text-align: center;
+  width: 60%;
+  outline: none;
+}
+
+#title {
+  font-family: 'Cinzel', serif;
+  font-size: 3em;
+  margin-top: 1.5em;
+  opacity: 0;
+  transition: opacity 3s ease;
+  letter-spacing: 4px;
+}
+
+.hidden {
+  display: none;
+}
